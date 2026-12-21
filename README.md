@@ -42,7 +42,10 @@ Notebook yang dicoba: https://colab.research.google.com/drive/1lhwXJvX8F92qrjIZP
 
 <img width="423" height="307" alt="image" src="https://github.com/user-attachments/assets/96e65820-f232-4e0e-a1c5-23e465d97c80" />
 
-Contoh jika error: N.A
+Contoh jika error:
+Pada awalnya muncul ERROR: Failed to build 'numpy' when getting requirements to build wheel
+Setelah saya cek, requirements.txt dari repo YOLOv7 meminta numpy versi lama (<1.24.0), sedangkan Google Colab sudah memakai Python 3.13. Versi NumPy lama tidak kompatibel dengan Python 3.13 sehingga gagal di-compile dari source code.
+Solusi: Saya gunakan Patch torch.load agar kompatibel dengan PyTorch 2.6+, dan melewati pip install -r requirements.txt karena semua library utama seperti torch, numpy, opencv, dan matplotlib sudah terpasang di Colab. Setelah itu saya jalankan inferensi, kemudian dilanjutkan dengan menampilkan hasil deteksi.
 
 9. Sumber
 Wang, C.-Y., Bochkovskiy, A., & Liao, H.-Y. M. (2022/2023). YOLOv7: Trainable Bag-of-Freebies Sets New State-of-the-Art for Real-Time Object Detectors. https://arxiv.org/abs/2207.02696
